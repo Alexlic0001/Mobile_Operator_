@@ -1,0 +1,48 @@
+﻿<Window x:Class="Mobile_Operator.ClientWindow"
+         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+         Title="Редактирование клиента" Height="500" Width="500" FontSize="16">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Label Content="Редактирование клиента" FontSize="18" FontWeight="Bold" 
+               Grid.Row="0" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+
+        <Label Content="Имя:" Grid.Row="1"/>
+        <TextBox x:Name="textBoxName" Text="{Binding Name}" Grid.Row="1" Margin="154,5,5,5"/>
+
+        <Label Content="Номер телефона:" Grid.Row="2"/>
+        <TextBox x:Name="textBoxPhone" Text="{Binding PhoneNumber}" Grid.Row="2" Margin="154,5,5,4"/>
+
+        <Label Content="Баланс:" Grid.Row="3"/>
+        <TextBox x:Name="textBoxBalance" Text="{Binding Balance}" Grid.Row="3" Margin="154,4,5,5"/>
+
+        <Label Content="Кредитные минуты:" Grid.Row="4"/>
+        <TextBox x:Name="textBoxCreditMinutes" Text="{Binding CreditMinutes}" Grid.Row="4" Margin="154,5,5,5"/>
+
+        <Label Content="Задолженность:" Grid.Row="5"/>
+        <CheckBox x:Name="checkBoxDebt" IsChecked="{Binding HasDebt}" Grid.Row="5" Margin="154,5,5,5"/>
+
+        <Label Content="Тариф:" Grid.Row="6"/>
+        <ComboBox x:Name="comboBoxTariff" 
+                  SelectedValue="{Binding TariffId}"
+                  SelectedValuePath="Id"
+                  DisplayMemberPath="Name"
+                  Grid.Row="6" Margin="154,5,5,5"/>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Row="8" Grid.ColumnSpan="2">
+            <Button Content="OK" Width="80" Margin="5" Click="ButtonOk_Click"/>
+            <Button Content="Cancel" Width="80" Margin="5" Click="ButtonCancel_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
